@@ -612,7 +612,7 @@ class Limb(standard.BaseStandard):
     def rig_me(self, *args):
         loaded_quaternion_plugin = self.ar.config.check_loaded_plugin('quatNodes', self.ar.data.lang['e014_cantLoadQuatNode'])
         loaded_matrix_plugin = self.ar.config.check_loaded_plugin('matrixNodes', self.ar.data.lang['e002_matrixPluginNotFound'])
-        standard.BaseStandard.rig_me(self)
+        super().rig_me(self)
         # verify if the guide exists:
         if cmds.objExists(self.guide_base):
             # run for all sides

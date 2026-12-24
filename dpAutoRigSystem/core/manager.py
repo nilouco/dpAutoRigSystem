@@ -241,7 +241,9 @@ class UIManager:
         if items:
             for item in items:
                 item.change_active(value)
-
+                if self.ar.data.ui_state:
+                    item.change_active(value)
+    
     
     def run_selected_actions(self, action_instances, first_mode, verbose=True, stop_if_found_block=False, publish_log=None, action_type='v000_validator', *args):
         """ Run the code for each active validator/rebuilder instance.
