@@ -379,8 +379,7 @@ class Skinning(weights.Weights):
                 filename = f"{path[0]}/{self.io_start_name}_{self.get_io_filename(item)}.json"
                 if cmds.listRelatives(item, children=True, allDescendents=True, shapes=True):
                     if export:
-                        skinClusterDic = self.get_skin_weights_data([item])
-                        self.ar.pipeliner.save_json_file(skinClusterDic, filename)
+                        self.ar.pipeliner.save_json_file(self.get_skin_weights_data([item]), filename)
                     else:
                         self.import_skin_weights_from_file([item], path[0], f"{self.io_start_name}_{self.get_io_filename(item)}.json")
         self.ar.ui_manager.set_progress(end_it=True)

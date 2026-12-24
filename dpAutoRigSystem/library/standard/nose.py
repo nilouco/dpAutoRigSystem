@@ -15,7 +15,13 @@ class Nose(standard.BaseStandard):
         standard.BaseStandard.__init__(self, ar, CLASS_NAME, TITLE, DESCRIPTION, WIKI)
         self.guide_left_nostril_loc = f"{self.name_guide}_cvLNostrilLoc"
         self.guide_right_nostril_loc = f"{self.name_guide}_cvRNostrilLoc"
-    
+
+
+    def load_raw_guide(self, number_name=None):
+        super().load_raw_guide(number_name)
+        self.guide_left_nostril_loc = f"{self.name_guide}_cvLNostrilLoc"
+        self.guide_right_nostril_loc = f"{self.name_guide}_cvRNostrilLoc"
+
     
     def create_guide(self):
         self.create_guide_base()
@@ -150,10 +156,10 @@ class Nose(standard.BaseStandard):
         cmds.setAttr(f"{self.guide_base}.nostril", value)
         cmds.setAttr(f"{self.guide_left_nostril_loc}.visibility", value)
         cmds.setAttr(f"{self.guide_right_nostril_loc}.visibility", value)
-    
+        
 
     def rig_me(self, *args):
-        standard.BaseStandard.rig_me(self)
+        super().rig_me(self)
         # verify if the guide exists:
         if cmds.objExists(self.guide_base):
             # declare lists to store names and attributes:

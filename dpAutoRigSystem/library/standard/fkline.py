@@ -64,11 +64,11 @@ class FkLine(standard.BaseStandard):
         """
         # get the number of joints entered by user:
         joint_number = self.parse_inputted_joint_number(inputted)
+        # get the number of joints existing:
+        self.current_joint_number = cmds.getAttr(f"{self.guide_base}.nJoints")
         # start analisys the difference between values:
         if joint_number and joint_number != self.current_joint_number:
             self.ar.opt.check_use_default_render_layer()
-            # get the number of joints existing:
-            self.current_joint_number = cmds.getAttr(f"{self.guide_base}.nJoints")
             # unparent temporarely the Ends:
             self.guide_end_loc = f"{self.name_guide}_JointEnd"
             self.line_end = f"{self.name_guide}_JGuideEnd"
@@ -166,7 +166,7 @@ class FkLine(standard.BaseStandard):
 
 
     def rig_me(self, *args):
-        standard.BaseStandard.rig_me(self)
+        super().rig_me(self)
         # verify if the guide exists:
         if cmds.objExists(self.guide_base):
             # run for all sides
