@@ -458,6 +458,17 @@ class Limb(standard.BaseStandard):
         cmds.setAttr(f"{self.guide_base}.numBendJoints", int(value))
 
 
+    def changeStyle(self, style, *args):
+        """ Change the style to be applyed custom actions to be more animator friendly.
+            We will optimise: quadruped kneeB loc visibility.
+        """
+        super().changeStyle(style)
+        self.guide_corner_b_loc = f"{self.name_guide}_CornerB"
+        cmds.setAttr(f"{self.guide_corner_b_loc}.visibility", 0)
+        if style == self.ar.data.lang['m037_quadruped'] or style == 2:
+            cmds.setAttr(f"{self.guide_corner_b_loc}.visibility", 1)
+
+
     def change_type(self, type, *args):
         """ This function will modify the names of the rigged module to Arm or Leg options
             and rotate the main in order to be more easy to user edit.
@@ -612,7 +623,7 @@ class Limb(standard.BaseStandard):
     def rig_me(self, *args):
         loaded_quaternion_plugin = self.ar.config.check_loaded_plugin('quatNodes', self.ar.data.lang['e014_cantLoadQuatNode'])
         loaded_matrix_plugin = self.ar.config.check_loaded_plugin('matrixNodes', self.ar.data.lang['e002_matrixPluginNotFound'])
-        standard.BaseStandard.rig_me(self)
+        super().rig_me(self)
         # verify if the guide exists:
         if cmds.objExists(self.guide_base):
             # run for all sides

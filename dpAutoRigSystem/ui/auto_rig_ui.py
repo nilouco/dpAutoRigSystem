@@ -408,12 +408,12 @@ class MainUI:
         cmds.columnLayout('validator_cl', adjustableColumn=True, rowSpacing=3, parent='validator_sl')
         # validators
         self.create_check_layout('i208_checkin', self.ar.data.lib[self.ar.data.checkin_folder]['instances'], 'validator_cl')
-        self.create_check_layout('i209_checkout', self.ar.data.lib[self.ar.data.checkout_folder]['instances'], 'validator_cl')
-        self.create_check_layout('i368_prepare_anim', self.ar.data.lib[self.ar.data.prepare_anim_folder]['instances'], 'validator_cl')
+        self.create_check_layout('i209_checkout', self.ar.data.lib[self.ar.data.checkout_folder]['instances'], 'validator_cl', selected=True)
+        self.create_check_layout('i368_prepare_anim', self.ar.data.lib[self.ar.data.prepare_anim_folder]['instances'], 'validator_cl', selected=True)
         if self.ar.data.checkaddon_folder:
-            self.create_check_layout('i212_addOns', self.ar.data.lib[self.ar.data.checkaddon_folder]['instances'], 'validator_cl', False)
+            self.create_check_layout('i212_addOns', self.ar.data.lib[self.ar.data.checkaddon_folder]['instances'], 'validator_cl', False, selected=True)
         if self.ar.data.checkfinishing_folder:
-            self.create_check_layout('i354_finishing', self.ar.data.lib[self.ar.data.checkfinishing_folder]['instances'], 'validator_cl', False)
+            self.create_check_layout('i354_finishing', self.ar.data.lib[self.ar.data.checkfinishing_folder]['instances'], 'validator_cl', False, selected=True)
         # publisher
         cmds.columnLayout('validator_footer_cl', adjustableColumn=True, parent='validator_tab')
         cmds.separator(style='none', height=3, parent='validator_footer_cl')
@@ -476,12 +476,12 @@ class MainUI:
                         )
 
 
-    def create_check_layout(self, name, instances, layout, visible=True):
+    def create_check_layout(self, name, instances, layout, visible=True, selected=False):
         cmds.frameLayout(f"{name}_fl", label=self.ar.data.lang[name].upper(), collapsable=True, collapse=False, backgroundShade=True, marginHeight=10, marginWidth=10, visible=visible, parent=layout)
         cmds.columnLayout(f"{name}_module_cl", adjustableColumn=True, parent=f"{name}_fl") #rowSpacing=3
         # it'll be filled further...
         cmds.separator(style='none', parent=f"{name}_fl")
-        cmds.checkBox(f"{name}_select_all_cb", label=f"{self.ar.data.lang['m004_select']} {self.ar.data.lang['i211_all']} {self.ar.data.lang[name]}", value=False, changeCommand=partial(self.ar.ui_manager.change_active_modules, instances), parent=f"{name}_fl")
+        cmds.checkBox(f"{name}_select_all_cb", label=f"{self.ar.data.lang['m004_select']} {self.ar.data.lang['i211_all']} {self.ar.data.lang[name]}", value=selected, changeCommand=partial(self.ar.ui_manager.change_active_modules, instances), parent=f"{name}_fl")
         cmds.paneLayout(f"{name}_select_v2_pl", configuration='vertical2', separatorThickness=7.0, parent=f"{name}_fl")
         cmds.button(f"{name}_verify_all_bt", label=self.ar.data.lang['i210_verify'].upper(), command=partial(self.ar.ui_manager.run_selected_actions, instances, True, True), parent=f"{name}_select_v2_pl")
         cmds.button(f"{name}_fix_all_bt", label=self.ar.data.lang['c052_fix'].upper(), command=partial(self.ar.ui_manager.run_selected_actions, instances, False, True), parent=f"{name}_select_v2_pl")

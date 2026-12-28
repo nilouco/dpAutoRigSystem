@@ -143,7 +143,7 @@ class Spine(standard.BaseStandard):
 
 
     def rig_me(self, *args):
-        standard.BaseStandard.rig_me(self)
+        super().rig_me(self)
         # verify if the guide exists:
         if cmds.objExists(self.guide_base):
             style = cmds.getAttr(f"{self.guide_base}.style")
