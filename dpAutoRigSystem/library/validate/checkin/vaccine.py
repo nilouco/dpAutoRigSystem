@@ -48,7 +48,7 @@ class Vaccine(action.BaseAction):
                     # conditional to check here
                     script_data = cmds.scriptNode(item, beforeScript=True, query=True)
                     #if 'fuck_All_U' in script_data:
-                    if '_gene' in script_data:
+                    if script_data and '_gene' in script_data:
                         self.checked_items.append(item)
                         self.found_issues.append(True)
                         if self.first_mode:
